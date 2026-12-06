@@ -40,7 +40,6 @@ void dequeue(){
         printf("queue underflow!\n");
     }
     else{
-        printf("dequeued %d\n",queue[front]);
         front+=1;               // front moves FORWARD, toward rear
     }
 }
@@ -51,43 +50,31 @@ void display(){
     }
     else{
         for(int i=front;i<=rear;i++){
-            printf("%d ",queue[i]);
+            printf("%d\n",queue[i]);
         }
-        printf("\n");
     }
 }
 
 int main(void){
-    // 1. dequeue on an empty queue -> underflow
     display();
     dequeue();
-
-    // 2. fill it completely, then one extra -> overflow
     enqueue(10);
     enqueue(20);
     enqueue(30);
     enqueue(40);
     enqueue(50);
-    if(isfull()) printf("queue is full\n");
     display();
     enqueue(99);
-
-    // 3. FIFO check: 10, 20, 30 must leave in that order
     dequeue();
     dequeue();
     dequeue();
     display();
-
-    // 4. Q6: boxes 0,1,2 are free now... but watch this
     enqueue(60);
     display();
-
-    // 5. empty it fully -> front > rear -> empty again
     dequeue();
     dequeue();
     display();
     dequeue();
-
     return 0;
 }
 
@@ -217,15 +204,4 @@ int main(void){
  *   rear only moves forward and never comes back -> wasted space.
  *   The code is CORRECT; the DESIGN is the problem.
  *   -> This is exactly why the CIRCULAR QUEUE exists.
- *
- * ====================================================================
- *  STILL TO DO
- * ====================================================================
- *   [done] enqueue: front only for first element, always store
- *   [done] dequeue: front moves forward
- *   [done] isempty: front == -1 || front > rear
- *   [done] display: front -> rear
- *   [done] edge-case tests in main
- *   - NEXT: circular queue (fix the wasted-space problem in F)
- *   - THEN: deque (add/remove at BOTH ends)
  */
